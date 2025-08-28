@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+import '../../../../../shared/constants/app_constants.dart';
+
+class CategoriesGridMobile extends StatelessWidget {
+  const CategoriesGridMobile({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final categories = [
+      {'name': 'Populares', 'icon': Icons.trending_up},
+      {'name': 'Mais Votados', 'icon': Icons.star},
+      {'name': 'Em Cartaz', 'icon': Icons.play_circle},
+      {'name': 'Em Breve', 'icon': Icons.schedule},
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          'Categorias',
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+        const SizedBox(height: AppConstants.defaultPadding),
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: AppConstants.defaultPadding,
+            mainAxisSpacing: AppConstants.defaultPadding,
+            childAspectRatio: 1.2,
+          ),
+          itemCount: categories.length,
+          itemBuilder: (context, index) {
+            final category = categories[index];
+            return _CategoryCard(
+              name: category['name'] as String,
+              icon: category['icon'] as IconData,
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class _CategoryCard extends StatelessWidget {
+  final String name;
+  final IconData icon;
+
+  const _CategoryCard({
+    required this.name,
+    required this.icon,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: InkWell(
+        onTap: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text('$name - Em breve!'),
+              duration: const Duration(seconds: 2),
+            ),
+          );
+        },
+        borderRadius: BorderRadius.circular(AppConstants.borderRadius),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(
+              icon,
+              size: 28,
+              color: Theme.of(context).colorScheme.primary,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              name,
+              style: Theme.of(context).textTheme.titleSmall,
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
