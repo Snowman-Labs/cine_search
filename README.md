@@ -1,4 +1,4 @@
-# 🎬 CineSearch
+# 🎬 Cine Search
 
 Aplicação Flutter multiplataforma para descoberta e exploração de filmes utilizando a API do The Movie Database (TMDB).
 
