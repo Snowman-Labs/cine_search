@@ -53,15 +53,18 @@ class CategoriesGridWeb extends StatelessWidget {
           ],
         ),
         const SizedBox(height: AppConstants.defaultPadding),
-        GridView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4,
-            crossAxisSpacing: AppConstants.largePadding,
-            mainAxisSpacing: AppConstants.largePadding,
-            childAspectRatio: 1.1,
-          ),
+        LayoutBuilder(
+          builder: (context, constraints) {
+            int crossAxisCount = _getCrossAxisCount(constraints.maxWidth);
+            return GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
+                crossAxisSpacing: AppConstants.largePadding,
+                mainAxisSpacing: AppConstants.largePadding,
+                childAspectRatio: 1.1,
+              ),
           itemCount: categories.length,
           itemBuilder: (context, index) {
             final category = categories[index];
@@ -72,9 +75,23 @@ class CategoriesGridWeb extends StatelessWidget {
               color: category['color'] as Color,
             );
           },
+            );
+          },
         ),
       ],
     );
+  }
+
+  int _getCrossAxisCount(double width) {
+    if (width < 600) {
+      return 1; // Mobile-like behavior
+    } else if (width < 900) {
+      return 2; // Small web/large tablet
+    } else if (width < 1200) {
+      return 3; // Medium web
+    } else {
+      return 4; // Large web
+    }
   }
 }
 

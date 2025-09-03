@@ -27,12 +27,18 @@ class ResponsiveUtils {
 
   // Padding responsivo
   static double getHorizontalPadding(BuildContext context) {
+    final screenWidth = getScreenWidth(context);
+    
     switch (getDeviceType(context)) {
       case DeviceType.mobile:
         return 16.0;
       case DeviceType.tablet:
         return 32.0;
       case DeviceType.web:
+        // Scale padding based on screen width for better proportions
+        if (screenWidth > 1600) return 120.0;
+        if (screenWidth > 1400) return 100.0;
+        if (screenWidth > 1200) return 80.0;
         return 64.0;
     }
   }
@@ -52,8 +58,40 @@ class ResponsiveUtils {
   // Container max width para web
   static double getMaxWidth(BuildContext context) {
     if (isWeb(context)) {
+      final screenWidth = getScreenWidth(context);
+      // Dynamic max width based on screen size
+      if (screenWidth > 1600) return 1400.0;
+      if (screenWidth > 1400) return 1200.0;
       return 1200.0;
     }
     return double.infinity;
+  }
+
+  // Vertical spacing responsivo
+  static double getVerticalSpacing(BuildContext context) {
+    switch (getDeviceType(context)) {
+      case DeviceType.mobile:
+        return 24.0;
+      case DeviceType.tablet:
+        return 32.0;
+      case DeviceType.web:
+        final screenWidth = getScreenWidth(context);
+        if (screenWidth > 1400) return 48.0;
+        return 40.0;
+    }
+  }
+
+  // Section spacing para diferentes tamanhos
+  static double getSectionSpacing(BuildContext context) {
+    switch (getDeviceType(context)) {
+      case DeviceType.mobile:
+        return 32.0;
+      case DeviceType.tablet:
+        return 48.0;
+      case DeviceType.web:
+        final screenWidth = getScreenWidth(context);
+        if (screenWidth > 1400) return 80.0;
+        return 64.0;
+    }
   }
 }

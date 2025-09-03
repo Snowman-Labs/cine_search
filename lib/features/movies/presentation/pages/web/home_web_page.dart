@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../../../../shared/constants/app_constants.dart';
+import '../../../../../shared/utils/responsive_utils.dart';
 import '../../widgets/shared/welcome_section.dart';
 import '../../widgets/shared/featured_section.dart';
 import '../../widgets/web/categories_grid_web.dart';
@@ -15,18 +15,23 @@ class HomeWebPage extends StatelessWidget {
         title: const Text('CineSearch'),
         centerTitle: false,
         actions: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0),
-            child: SizedBox(
-              width: 300,
-              child: TextField(
-                decoration: InputDecoration(
-                  hintText: 'Buscar filmes...',
-                  prefixIcon: const Icon(Icons.search),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(25),
+          Flexible(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minWidth: 200,
+                  maxWidth: 400,
+                ),
+                child: TextField(
+                  decoration: InputDecoration(
+                    hintText: 'Buscar filmes...',
+                    prefixIcon: const Icon(Icons.search),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(25),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(vertical: 0),
                   ),
-                  contentPadding: const EdgeInsets.symmetric(vertical: 0),
                 ),
               ),
             ),
@@ -42,15 +47,17 @@ class HomeWebPage extends StatelessWidget {
       ),
       body: ResponsiveContainer(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(vertical: AppConstants.largePadding * 2),
-          child: const Column(
+          padding: EdgeInsets.symmetric(
+            vertical: ResponsiveUtils.getVerticalSpacing(context),
+          ),
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              WelcomeSection(),
-              SizedBox(height: AppConstants.largePadding * 2),
-              FeaturedSection(),
-              SizedBox(height: AppConstants.largePadding * 2),
-              CategoriesGridWeb(),
+              const WelcomeSection(),
+              SizedBox(height: ResponsiveUtils.getSectionSpacing(context)),
+              const FeaturedSection(),
+              SizedBox(height: ResponsiveUtils.getSectionSpacing(context)),
+              const CategoriesGridWeb(),
             ],
           ),
         ),

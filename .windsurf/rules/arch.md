@@ -77,9 +77,3 @@ Repositories: {Entity}Repository (interface) / {Entity}RepositoryImpl
 Models: {Entity}Model
 Entities: {Entity}Entity or just {Entity}
 Datasources: {Entity}{Type}DataSource
-
-🚨 Lint & Analyze
-Sempre rodar `flutter analyze` e não deixar issues.
-Tratar warnings como erros (o analyzer deve ficar zerado).
-Não permitir PRs com issues de lints ou analyzer.
-Formatar com `dart format .` (ou equivalente do IDE).
